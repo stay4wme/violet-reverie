@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#100b1b">
+<meta name="description" content="Violet Reverie — an interactive, living ASCII garden by stay.">
+<title>Violet Reverie · stay</title>
+<style>
+:root{color-scheme:dark;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#d8c8e4;background:#0d0915}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:radial-gradient(ellipse at 37% 31%,#21112d 0,#100b1b 48%,#090811 100%)}
+main{position:relative;height:100%;height:100dvh;min-height:300px;display:grid;place-items:center;isolation:isolate}
+canvas{width:100%;height:100%;object-fit:contain;display:block;touch-action:none;position:absolute;inset:0;cursor:crosshair}
+header{position:absolute;top:max(26px,env(safe-area-inset-top));left:max(34px,env(safe-area-inset-left));pointer-events:none;z-index:2}
+h1{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2.7vw,38px);font-weight:400;letter-spacing:.035em;line-height:1;margin:0;color:#ead9f1;text-shadow:0 2px 28px #b763cd44}
+.header-line{display:block;width:27px;height:1px;background:#a27caa;margin-top:15px;opacity:.7}
+footer{position:absolute;bottom:max(25px,env(safe-area-inset-bottom));left:max(34px,env(safe-area-inset-left));right:max(34px,env(safe-area-inset-right));display:flex;justify-content:space-between;align-items:end;gap:18px;z-index:3;pointer-events:none}
+.hint{color:#a897b6;font-size:13px;letter-spacing:.035em;line-height:1.6;margin:0}
+.controls{display:flex;gap:7px;pointer-events:auto;align-items:center}
+button{display:grid;place-items:center;min-width:40px;height:40px;border:1px solid #a18eb52b;border-radius:50%;background:#140c21b8;color:#d4bdde;cursor:pointer;transition:background .2s,border .2s,transform .2s;backdrop-filter:blur(12px);padding:10px}
+button:hover{background:#392244;border-color:#b991c88c;transform:translateY(-2px)}
+button:focus-visible{outline:2px solid #dfb1f1;outline-offset:3px}
+button svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.brand{position:absolute;right:max(34px,env(safe-area-inset-right));top:max(30px,env(safe-area-inset-top));font-size:15px;font-style:italic;letter-spacing:.22em;color:#b5a0c0;z-index:2;pointer-events:none}
+#loading{position:absolute;z-index:5;font-size:13px;letter-spacing:.13em;color:#c0a8cc;transition:opacity .45s;pointer-events:none}
+#loading.ready{opacity:0}
+@media(max-width:600px){header{left:22px;top:max(27px,env(safe-area-inset-top));} .brand{right:22px;font-size:12px;} footer{left:22px;right:22px;bottom:max(24px,env(safe-area-inset-bottom));align-items:center} .hint{font-size:12px;max-width:180px}.controls{gap:6px}button{min-width:37px;height:37px;padding:9px} .header-line{margin-top:12px}}
+@media(max-width:420px){.hint{max-width:130px}.controls{gap:5px}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Violet Reverie</h1><span class="header-line"></span></header>
+  <span class="brand">stay</span>
+  <canvas id="art" width="1200" height="800" aria-label="An animated garden of purple ASCII tiger lilies growing around a carved stone pedestal"></canvas>
+  <div id="loading" role="status">Preparing the garden…</div>
+  <footer>
+    <p class="hint" id="hint">Move to stir the lilies.<br>Click to scatter petals.</p>
+    <div class="controls">
+      <button id="replay" title="Replay bloom (R)" aria-label="Replay bloom"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 4v7h7"/></svg></button>
+      <button id="pause" title="Pause (Space)" aria-label="Pause animation" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button>
+      <button id="full" title="Fullscreen" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
+    </div>
+  </footer>
+</main>
+<script src="garden.js" defer></script>
+</body>
+</html>
