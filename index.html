@@ -6,6 +6,15 @@
 <meta name="theme-color" content="#100b1b">
 <meta name="description" content="Violet Reverie — an interactive, living ASCII garden by stay.">
 <title>Violet Reverie · stay</title>
+<script>
+(() => {
+  const url = new URL(window.location.href);
+  if (url.searchParams.has('utm_source')) {
+    url.searchParams.delete('utm_source');
+    history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+  }
+})();
+</script>
 <style>
 :root{color-scheme:dark;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#d8c8e4;background:#0d0915}
 *{box-sizing:border-box}
